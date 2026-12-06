@@ -3,13 +3,30 @@
 <head>
 <meta charset="utf-8">
 <title>NgulikTeknik Uploader</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}h1{font-size:26px}a{color:#fe2c55}</style>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}h1{font-size:26px}a{color:#fe2c55}#connected{display:none;border:2px solid #25F4EE;background:#f0feff;border-radius:12px;padding:16px 20px;margin:24px 0}#connected code{display:block;background:#fff;border:1px solid #ccc;border-radius:8px;padding:10px;word-break:break-all;font-size:14px;margin:10px 0}</style>
 </head>
 <body>
 <h1>NgulikTeknik Uploader</h1>
 <p>NgulikTeknik Uploader is a tool used by the owner of the NgulikTeknik TikTok account to upload the account's own educational short videos — about how everyday machines work — to TikTok through the TikTok Content Posting API.</p>
 <p>The app only accesses the owner's own TikTok account, with the owner's authorization. It does not collect data from any other TikTok user.</p>
+<div id="connected">
+<h2 style="margin:0 0 8px">TikTok connected</h2>
+<p style="margin:0">Authorization code received. Copy it and paste it into the uploader to finish connecting:</p>
+<code id="authcode"></code>
+<p id="autherror" style="color:#c00;margin:0"></p>
+</div>
 <p><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></p>
 <p>Contact: via TikTok @ngulik-teknik</p>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code'), err = q.get('error');
+  if (code || err) {
+    document.getElementById('connected').style.display = 'block';
+    if (code) document.getElementById('authcode').textContent = code;
+    if (err) document.getElementById('autherror').textContent = 'Authorization failed: ' + err + ' — please try again.';
+  }
+})();
+</script>
 </body>
 </html>
